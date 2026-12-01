@@ -29,20 +29,15 @@ export function SkillsPage() {
     if (pushed.current) window.history.back();
     else navigate(skillsHref(query), { replace: true, keepScroll: true });
   };
+  const importButton = manage ? (
+    <button type="button" className={button()} onClick={() => setImporting(true)}>
+      <Icon name="plus" className="size-4" />
+      {t("connectors.import")}
+    </button>
+  ) : null;
   return (
     <section aria-labelledby="page-title" className={PAGE}>
-      <PageHeader
-        title={t("skills.title")}
-        count={skills.isSuccess ? list.length : undefined}
-        actions={
-          manage ? (
-            <button type="button" className={button()} onClick={() => setImporting(true)}>
-              <Icon name="plus" className="size-4" />
-              {t("connectors.import")}
-            </button>
-          ) : null
-        }
-      >
+      <PageHeader title={t("skills.title")} count={skills.isSuccess ? list.length : undefined} actions={importButton}>
         {t("skills.intro")}
       </PageHeader>
       {skills.isError ? (
@@ -62,7 +57,14 @@ export function SkillsPage() {
           ))}
         </ul>
       ) : list.length === 0 ? (
-        <EmptyState icon="spark" title={t("skills.empty.title")} body={t("skills.empty.body")} />
+        <EmptyState icon="spark" title={t("skills.empty.title")} body={t("skills.empty.body")}>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {importButton}
+            <button type="button" className={button({ variant: "quiet" })} onClick={() => navigate("/discover?tab=skills")}>
+              {t("skills.empty.catalog")}
+            </button>
+          </div>
+        </EmptyState>
       ) : (
         <LongList rows={list} textOf={(skill) => `${skill.title} ${skill.alias} ${skill.publisher ?? ""} ${skill.description ?? ""}`} keyOf={(skill) => skill.id} label={t("skills.filter")} whole bar>
           {(shown) => (

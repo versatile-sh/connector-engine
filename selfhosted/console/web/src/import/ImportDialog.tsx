@@ -21,6 +21,7 @@ export function ImportDialog({ initial, initialKind = "mcp", onClose }: { initia
   const [local, setLocal] = useState(false);
   const [secret, setSecret] = useState(false);
   const [invalid, setInvalid] = useState(false);
+  const listingOnly = initialKind === "listing";
   const switches = useId();
   const [reviewing, setReviewing] = useState<ImportSource | undefined>(first?.ok ? first.source : undefined);
   const onSubmit = (event: FormEvent) => {
@@ -41,16 +42,18 @@ export function ImportDialog({ initial, initialKind = "mcp", onClose }: { initia
         <form onSubmit={onSubmit} noValidate className="swap-in flex flex-col gap-5">
           <HubCard />
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-            <Segmented<SourceKind>
-              label={t("import.kind")}
-              value={kind}
-              onChange={setKind}
-              className="self-start sm:mb-7"
-              options={[
-                { value: "mcp", text: t("import.kind.mcp") },
-                { value: "listing", text: t("import.kind.listing") },
-              ]}
-            />
+            {listingOnly ? null : (
+              <Segmented<SourceKind>
+                label={t("import.kind")}
+                value={kind}
+                onChange={setKind}
+                className="self-start sm:mb-7"
+                options={[
+                  { value: "mcp", text: t("import.kind.mcp") },
+                  { value: "listing", text: t("import.kind.listing") },
+                ]}
+              />
+            )}
             <Field
               label={t(kind === "mcp" ? "import.url.mcp" : "import.url.listing")}
               hint={t(kind === "mcp" ? "import.hint.mcp" : "import.hint.listing")}

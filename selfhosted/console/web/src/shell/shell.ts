@@ -2,7 +2,7 @@ import type { MessageKey } from "../i18n";
 import type { IconName } from "../ui/Icon";
 
 /** The console's sections and the paths each one owns. */
-export type Section = "dashboard" | "connectors" | "skills" | "access" | "approvals" | "activity" | "notifications" | "account";
+export type Section = "dashboard" | "discover" | "connectors" | "skills" | "access" | "approvals" | "activity" | "notifications" | "account";
 
 /** One link of the sidebar: the section it opens, where, what it is called and its icon. */
 export type NavItem = { section: Section; href: string; label: MessageKey; icon: IconName };
@@ -17,6 +17,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     label: "nav.group.gateway",
     items: [
       { section: "dashboard", href: "/", label: "nav.dashboard", icon: "dashboard" },
+      { section: "discover", href: "/discover", label: "nav.discover", icon: "compass" },
       { section: "connectors", href: "/connectors", label: "nav.connectors", icon: "plug" },
       { section: "skills", href: "/skills", label: "nav.skills", icon: "spark" },
       { section: "access", href: "/access", label: "nav.access", icon: "key" },
@@ -47,6 +48,7 @@ export function navView(section: Section, waiting: number): readonly (Omit<NavGr
 
 const SECTION_OF: Readonly<Record<string, Section>> = {
   "/": "dashboard",
+  "/discover": "discover",
   "/connectors": "connectors",
   "/import": "connectors",
   "/skills": "skills",

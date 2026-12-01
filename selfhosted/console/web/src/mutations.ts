@@ -281,10 +281,10 @@ export const changePassword = mutationOptions({
   mutationFn: (change: { current: string; password: string }) => api("PUT", "/api/account/password", change),
 });
 
-/** Renames the signed-in user; their account and the list of people are read again. */
+/** Renames the signed-in user; their session, account and the list of people are read again, so the sidebar shows the new name at once. */
 export const renameOwner = mutationOptions({
   mutationFn: (username: string) => api("PUT", "/api/account/username", { username }),
-  onSuccess: (_data, _username, _onMutate, { client }) => invalidate(client, accountQuery.queryKey, peopleQuery.queryKey),
+  onSuccess: (_data, _username, _onMutate, { client }) => invalidate(client, sessionQuery.queryKey, accountQuery.queryKey, peopleQuery.queryKey),
 });
 
 /** What POST /api/backup/export takes: a setup needs nothing else; a full backup needs the confirmation, the owner's password and a passphrase. */

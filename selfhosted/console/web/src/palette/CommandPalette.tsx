@@ -17,12 +17,11 @@ const GROUP_LABEL: Record<PaletteKind, MessageKey> = { page: "palette.group.page
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
 function usePaletteItems(query: string): PaletteItem[] {
-  const open = true;
   const t = useT();
   const viewer = useViewer();
-  const connectors = useQuery({ ...connectorsQuery, enabled: open });
-  const skills = useQuery({ ...skillsQuery, enabled: open });
-  const browse = open && query.trim().length > 1;
+  const connectors = useQuery({ ...connectorsQuery, });
+  const skills = useQuery({ ...skillsQuery, });
+  const browse = query.trim().length > 1;
   const catalogConnectors = useQuery({ ...catalogConnectorsQuery, enabled: browse && viewer.can("connectors.manage") });
   const catalogSkills = useQuery({ ...catalogSkillsQuery, enabled: browse && viewer.can("skills.manage") });
   return useMemo(() => {
@@ -191,7 +190,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** The search button of the top strip and the palette it opens, also on Ctrl or Cmd with K from anywhere in the console: pages, installed connectors and skills, and the hub catalog. */
+/** The search button of the sidebar and the palette it opens, also on Ctrl or Cmd with K from anywhere in the console: pages, installed connectors and skills, and the hub catalog. */
 export function CommandPalette() {
   const t = useT();
   const [open, setOpen] = useState(false);

@@ -18,11 +18,11 @@ import (
 	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"github.com/versatile-sh/connector-engine/secrets/memory"
-	"github.com/versatile-sh/connector-engine/selfhosted/console/sealed"
 
 	"github.com/versatile-sh/connector-engine/config"
+	"github.com/versatile-sh/connector-engine/secrets/memory"
 	"github.com/versatile-sh/connector-engine/selfhosted/console"
+	"github.com/versatile-sh/connector-engine/selfhosted/console/sealed"
 )
 
 var (

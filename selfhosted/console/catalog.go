@@ -215,7 +215,7 @@ func trimSkills(raw []byte) ([]byte, error) {
 			HasScripts:  s.HasScripts,
 			NeedsShell:  s.NeedsShell,
 			ChatCompat:  s.ChatCompat,
-			Listing:     hubOrigin + "/skills/catalog/" + s.ID + ".yaml",
+			Listing:     hubOrigin + "/skills/catalog/" + url.PathEscape(s.ID) + ".yaml",
 			Avatar:      skillAvatar(s.Repository),
 		})
 	}
@@ -266,6 +266,7 @@ func (c *Console) catalogSkills(w http.ResponseWriter, r *http.Request) {
 func (c *Console) serveCatalog(w http.ResponseWriter, r *http.Request, slot *catalogSlot, raw string, trim func([]byte) ([]byte, error)) {
 	body, err := c.catalog.load(r.Context(), slot, raw, trim)
 	if err != nil {
+		c.logger().Warn("hub catalog", "url", raw, "error", err)
 		writeError(w, http.StatusBadGateway, "the hub catalog is unavailable; try again shortly")
 		return
 	}

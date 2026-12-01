@@ -99,6 +99,8 @@ var routeCapabilities = map[string]Capability{
 	"POST /api/backup/import":                    CapSetupManage,
 	"GET /api/connectors":                        CapKeysOwn,
 	"GET /api/icon":                              CapKeysOwn,
+	"GET /api/catalog/connectors":                CapKeysOwn,
+	"GET /api/catalog/skills":                    CapKeysOwn,
 	"POST /api/preview":                          CapConnectorsManage,
 	"POST /api/import":                           CapConnectorsManage,
 	"PUT /api/connectors/{id}/functions/{name}":  CapConnectorsManage,

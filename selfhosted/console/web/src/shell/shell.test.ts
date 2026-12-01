@@ -43,7 +43,7 @@ describe("the sidebar's links", () => {
   test("hold every section once, Gateway before Settings", () => {
     assert.deepEqual(
       NAV_GROUPS.map((group) => group.items.map((item) => item.section)),
-      [["dashboard", "connectors", "skills", "access", "approvals", "activity"], ["notifications", "account"]],
+      [["dashboard", "discover", "connectors", "skills", "access", "approvals", "activity"], ["notifications", "account"]],
     );
   });
 

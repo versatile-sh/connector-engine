@@ -28,7 +28,7 @@ describe("DashboardPage", () => {
 
     test("holds the page's one h1 in its header", () => {
       assert.equal(count(html, "<h1"), 1);
-      assert.match(html, /^<section aria-labelledby="page-title" class="flex flex-col gap-6"><header class="mb-2 text-center">/);
+      assert.match(html, /^<section aria-labelledby="page-title" class="flex flex-col gap-6"><header class="text-center">/);
     });
 
     test("draws four stat cards as equal cells of one strip", () => {

@@ -49,6 +49,7 @@ type Console struct {
 	inviteFails   minuteWindow
 	signupHits    lockout
 	icons         iconCache
+	catalog       catalogCache
 	iconTries     iconTries
 	connects      connectStates
 	as            authServer
@@ -121,6 +122,8 @@ func (c *Console) routes(rt *router) {
 	rt.handle("POST /api/approvals/{id}", c.decide)
 	rt.handle("POST /api/approvals/{id}/cancel", c.cancelApproval)
 	rt.handle("GET /api/icon", c.icon)
+	rt.handle("GET /api/catalog/connectors", c.catalogConnectors)
+	rt.handle("GET /api/catalog/skills", c.catalogSkills)
 	rt.handle("GET /api/activity", c.withActivity(c.listActivity))
 	rt.handle("DELETE /api/activity", c.withActivity(c.deleteActivity))
 	rt.handle("POST /api/activity/prune", c.withActivity(c.pruneActivity))

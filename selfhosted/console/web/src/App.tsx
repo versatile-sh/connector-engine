@@ -10,6 +10,7 @@ import { Auth, waitingLinkHost } from "./Auth";
 import { Mark } from "./Brand";
 import { ConnectorDetail } from "./connectors/ConnectorDetail";
 import { ConnectorsPage } from "./connectors/ConnectorsPage";
+import { DiscoverPage } from "./discover/DiscoverPage";
 import { Consent } from "./access/Consent";
 import { DashboardPage } from "./dashboard/DashboardPage";
 import { useT } from "./i18n/I18nProvider";
@@ -68,6 +69,8 @@ export function App() {
         <AccessPage endpoint={mcp_url} />
       ) : section === "approvals" ? (
         <ApprovalsPage />
+      ) : section === "discover" ? (
+        <DiscoverPage />
       ) : section === "skills" ? (
         <SkillsPage />
       ) : section === "activity" ? (

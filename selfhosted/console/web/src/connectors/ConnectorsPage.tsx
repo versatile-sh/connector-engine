@@ -15,6 +15,7 @@ import { CARD_GRID, PAGE, button } from "../ui/styles";
 import { ConnectorCard, ConnectorCardSkeleton } from "./ConnectorCard";
 import { HubCard } from "./HubCard";
 import { PasteBox } from "./PasteBox";
+import { SignInBanner } from "./SignInBanner";
 
 /** Every installed connector as a grid of cards straight on the content surface, with a filter in the toolbar past six of them, and the import window. `/import` with no link opens the window at once. */
 export function ConnectorsPage() {
@@ -46,6 +47,7 @@ export function ConnectorsPage() {
       >
         {t("connectors.intro")}
       </PageHeader>
+      {connectors.isSuccess ? <SignInBanner connectors={list} /> : null}
       {connectors.isError ? (
         <Notice
           action={

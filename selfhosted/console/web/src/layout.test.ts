@@ -39,7 +39,7 @@ describe("the pages' layout", () => {
       });
 
       test("opens with the header and its one h1", () => {
-        assert.match(html, /^<section[^>]*><header class="mb-2 text-center"><div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-2"><h1 id="page-title"/);
+        assert.match(html, /^<section[^>]*><header class="text-center"><div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-2"><h1 id="page-title"/);
         assert.equal(html.split("<h1").length - 1, 1);
       });
 

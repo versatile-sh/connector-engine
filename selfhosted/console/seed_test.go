@@ -18,6 +18,8 @@ import (
 	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/versatile-sh/connector-engine/secrets/memory"
+	"github.com/versatile-sh/connector-engine/selfhosted/console/sealed"
 
 	"github.com/versatile-sh/connector-engine/config"
 	"github.com/versatile-sh/connector-engine/selfhosted/console"
@@ -100,13 +102,20 @@ func TestSeedPlayground(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	act, err := console.OpenActivity(t.TempDir(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(act.Close)
 	eng := &console.Engine{PublicURL: public, OperatorURL: operator, Operator: operatorToken, Tenant: "local", Workspace: "default", ServicePerson: "console"}
 	if err := eng.EnsureTenant(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+	box := &sealed.Box{}
+	box.Unlock(memory.New())
 	c := &console.Console{Engine: eng, State: state, Sessions: console.NewSessions(state), Guard: console.Guard{Hosts: []string{lis.Addr().String()}},
-		MCPURL: base + "/mcp", OAuthRedirect: base + "/oauth/callback", MaxAgentTTL: 720 * time.Hour, Fetch: seedListing(&fixtureCatalog{t: t, tampered: map[string]string{}}),
-		Web: os.DirFS(filepath.Join("web", "dist", "app"))}
+		MCPURL: base + "/mcp", OAuthRedirect: base + "/oauth/callback", MaxAgentTTL: 720 * time.Hour, Secrets: box, Fetch: seedListing(&fixtureCatalog{t: t, tampered: map[string]string{}}),
+		Activity: act, Web: os.DirFS(filepath.Join("web", "dist", "app"))}
 	srv := &httptest.Server{Listener: lis, Config: &http.Server{Handler: c.Handler()}}
 	srv.Start()
 	t.Cleanup(srv.Close)
@@ -130,6 +139,13 @@ func TestSeedPlayground(t *testing.T) {
 	for i, title := range seedConnectors {
 		b.ok("POST", "/api/import", map[string]any{"mcp": seedServer(t, title) + "/mcp", "local": true}, nil)
 		fmt.Printf("connector %d/%d: %s\n", i+1, len(seedConnectors), title)
+	}
+	seedActivity(t, act, 3)
+	var sum console.ActivitySummary
+	b.ok("GET", "/api/activity/summary", nil, &sum)
+	t.Logf("seeded activity: %d calls in 7d, %d in 24h (%d failed), %d keys", sum.Total, sum.Day.Total, sum.Day.Failed, len(sum.Keys))
+	for _, cc := range sum.Connectors {
+		t.Logf("connector %s: %d", cc.Alias, cc.Total)
 	}
 	for i, name := range seedKeys {
 		b.ok("POST", "/api/agents", map[string]any{"name": name, "ttl_hours": 720}, nil)

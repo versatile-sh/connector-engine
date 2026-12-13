@@ -6,7 +6,7 @@ title=${PR_TITLE:-}
 commits=${PR_COMMITS:-0}
 changed=${CHANGED_FILES:-}
 cla='I have read the connector-engine Contributor Licence Agreement in CONTRIBUTING.md and I agree to it.'
-protected_re='^(mise\.toml|lint/vlint\.baseline|\.goreleaser\.yaml|NOTICE|LICENSE)'
+protected_re='^(mise\.toml|lint/vlint\.baseline|\.goreleaser\.yaml|NOTICE|LICENSE|\.github/|tools/)'
 fail=0
 
 refuse() { echo "::error::$1" >&2; fail=1; }

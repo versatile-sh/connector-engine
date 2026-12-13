@@ -169,6 +169,10 @@ semgrep scan --metrics=off --disable-version-check --error --severity WARNING --
   --baseline-commit "$(git merge-base HEAD origin/main)"
 """
 
+[tasks."pr-body:test"]
+description = "Tests of tools/pr-body-check.sh, the script behind the contributor-gate check"
+run = "tools/pr-body-check.test.sh"
+
 [tasks.check]
 description = "Local merge validation: full lint, race tests, Semgrep, then the person stack end to end (needs Docker)"
-run = [{ task = "lint-full" }, { task = "test" }, { task = "semgrep" }, { task = "check:stack" }]
+run = [{ task = "lint-full" }, { task = "test" }, { task = "pr-body:test" }, { task = "semgrep" }, { task = "check:stack" }]

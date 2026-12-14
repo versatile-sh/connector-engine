@@ -36,10 +36,14 @@ func TestOneAttackerCannotLockOtherClientsOut(t *testing.T) {
 }
 
 func TestWrongLoginsDoNotSerialise(t *testing.T) {
+	const logins = 12
 	r := newAccountRig(t)
+	soloStart := time.Now()
+	r.loginFrom("203.0.113.100:4000", "nobody", "wrong")
+	solo := time.Since(soloStart)
 	var wg sync.WaitGroup
 	start := time.Now()
-	for i := range 12 {
+	for i := range logins {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -47,7 +51,8 @@ func TestWrongLoginsDoNotSerialise(t *testing.T) {
 		}()
 	}
 	wg.Wait()
-	if took := time.Since(start); took > 5*time.Second {
-		t.Errorf("twelve concurrent wrong logins (serial sleeps alone need 6s) took %v: they are serialised", took)
+	took := time.Since(start)
+	if limit := logins*solo - 3*time.Second; took > limit {
+		t.Errorf("%d concurrent wrong logins took %v, one alone takes %v: the delays are serialised (limit %v)", logins, took, solo, limit)
 	}
 }

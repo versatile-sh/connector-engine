@@ -102,6 +102,15 @@ vsh approvals
   <img src="docs/assets/readme/section-how-it-works-light.svg" alt="How it works" width="100%">
 </picture>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/diagram-system-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/readme/diagram-system-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/diagram-system-dark.svg">
+    <img src="docs/assets/readme/diagram-system-light.svg" alt="How connector-engine works. An AI app calls tools on one endpoint, the gateway at /mcp, which verifies the token. Every call passes through the service, which asks the Authorizer for allow, ask or deny. On ask the call waits until you approve it, and on deny it answers like an unknown tool. The Store keeps grants, approvals, audit rows and the event outbox, the SecretStore keeps credentials encrypted with a key for each tenant, and the runtime calls the connector and filters its result. The relay sends the events from the outbox to your EventSink." width="100%">
+  </picture>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/diagram-call-dark.svg">
   <img src="docs/assets/readme/diagram-call-light.svg" alt="How one tool call runs. An AI app sends tools/call to the gateway, which verifies the token and hands the call to the service. The service asks the Authorizer, which answers allow, ask or deny. On ask the app gets pending_approval and the call waits for a person. On allow the service calls the connector runtime with the credential, gets a filtered result back and answers the app; the event goes to the outbox in the same transaction." width="100%">

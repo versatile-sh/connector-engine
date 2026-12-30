@@ -61,6 +61,138 @@
   ],
   "diagrams": [
     {
+      "slug": "system",
+      "kind": "flow",
+      "why": "A stranger asks how the parts of the system work together.",
+      "says": [
+        "Nothing runs ",
+        "unless you allow it."
+      ],
+      "lede": "Your AI app sees one MCP endpoint. Behind it, each call is decided before a connector runs.",
+      "label": "How connector-engine works. An AI app calls tools on one endpoint, the gateway at /mcp, which verifies the token. Every call passes through the service, which asks the Authorizer for allow, ask or deny. On ask the call waits until you approve it, and on deny it answers like an unknown tool. The Store keeps grants, approvals, audit rows and the event outbox, the SecretStore keeps credentials encrypted with a key for each tenant, and the runtime calls the connector and filters its result. The relay sends the events from the outbox to your EventSink.",
+      "zones": [
+        {
+          "label": "connector-engine, on your server",
+          "rows": [
+            1,
+            2
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "nodes": [
+            {
+              "id": "app",
+              "icon": "bot",
+              "title": "AI app",
+              "sub": "any MCP client"
+            },
+            {
+              "id": "gw",
+              "icon": "door-open",
+              "title": "gateway /mcp",
+              "sub": "verifies the token, lists and calls"
+            },
+            {
+              "id": "you",
+              "icon": "user-check",
+              "title": "You",
+              "sub": "approve or deny what waits",
+              "tone": "strong"
+            }
+          ]
+        },
+        {
+          "bar": {
+            "id": "svc",
+            "icon": "shield-check",
+            "title": "service",
+            "code": true,
+            "sub": "every call is decided",
+            "notes": [
+              "allow",
+              "ask",
+              "deny"
+            ]
+          }
+        },
+        {
+          "nodes": [
+            {
+              "id": "store",
+              "icon": "database",
+              "title": "Store",
+              "sub": "grants, approvals, audit, event outbox"
+            },
+            {
+              "id": "secrets",
+              "icon": "key-round",
+              "title": "SecretStore",
+              "sub": "credentials, one key per tenant"
+            },
+            {
+              "id": "rt",
+              "icon": "plug",
+              "title": "runtime",
+              "sub": "calls the connector, filters the result"
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "id": "sink",
+              "icon": "send",
+              "title": "EventSink",
+              "sub": "the relay delivers each event"
+            },
+            {
+              "id": "conn",
+              "icon": "server",
+              "title": "Connector",
+              "sub": "MCP, REST or gRPC server",
+              "tone": "accent"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "gw"
+        },
+        {
+          "from": "gw",
+          "to": "svc"
+        },
+        {
+          "from": "you",
+          "to": "svc"
+        },
+        {
+          "from": "svc",
+          "to": "store"
+        },
+        {
+          "from": "svc",
+          "to": "secrets"
+        },
+        {
+          "from": "svc",
+          "to": "rt"
+        },
+        {
+          "from": "store",
+          "to": "sink"
+        },
+        {
+          "from": "rt",
+          "to": "conn"
+        }
+      ]
+    },
+    {
       "slug": "call",
       "kind": "sequence",
       "why": "Every call stops at one decision (allow, ask or deny) before any connector runs, so the picture is the order of that call, not boxes.",

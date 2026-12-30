@@ -1,7 +1,9 @@
 <p align="center">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/banner-hero-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/readme/banner-hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/banner-hero-dark.svg">
-    <img src="docs/assets/readme/banner-hero-light.svg" alt="connector-engine: every MCP connector, one gateway you control. You decide what each AI app may run, and see every call it makes." width="100%">
+    <img src="docs/assets/readme/banner-hero-light.svg" alt="connector-engine: Every MCP connector. One gateway you control. You decide what each AI app may run, and see every call it makes." width="100%">
   </picture>
 </p>
 
@@ -99,6 +101,15 @@ vsh approvals
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/section-how-it-works-dark.svg">
   <img src="docs/assets/readme/section-how-it-works-light.svg" alt="How it works" width="100%">
 </picture>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/diagram-system-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/readme/diagram-system-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/diagram-system-dark.svg">
+    <img src="docs/assets/readme/diagram-system-light.svg" alt="How connector-engine works. An AI app calls tools on one endpoint, the gateway at /mcp, which verifies the token. Every call passes through the service, which asks the Authorizer for allow, ask or deny. On ask the call waits until you approve it, and on deny it answers like an unknown tool. The Store keeps grants, approvals, audit rows and the event outbox, the SecretStore keeps credentials encrypted with a key for each tenant, and the runtime calls the connector and filters its result. The relay sends the events from the outbox to your EventSink." width="100%">
+  </picture>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/diagram-call-dark.svg">

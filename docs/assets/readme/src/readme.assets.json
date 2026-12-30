@@ -14,7 +14,7 @@
     "Self-hosted",
     "Headless engine"
   ],
-  "heroLabel": "connector-engine: every MCP connector, one gateway you control. You decide what each AI app may run, and see every call it makes.",
+  "heroLabel": "connector-engine: Every MCP connector. One gateway you control. You decide what each AI app may run, and see every call it makes.",
   "sections": [
     [
       "install",
@@ -279,5 +279,16 @@
         }
       ]
     }
-  ]
+  ],
+  "clay": {
+    "accent": "lime",
+    "scene": "scene-plug",
+    "lines": [
+      "Every MCP connector.",
+      "One gateway"
+    ],
+    "last": "you control.",
+    "say": "You decide what each AI app may run, and see every call it makes."
+  },
+  "look": "clay.mjs"
 }

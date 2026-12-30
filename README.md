@@ -1,7 +1,9 @@
 <p align="center">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/banner-hero-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/readme/banner-hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/banner-hero-dark.svg">
-    <img src="docs/assets/readme/banner-hero-light.svg" alt="connector-engine: every MCP connector, one gateway you control. You decide what each AI app may run, and see every call it makes." width="100%">
+    <img src="docs/assets/readme/banner-hero-light.svg" alt="connector-engine: Every MCP connector. One gateway you control. You decide what each AI app may run, and see every call it makes." width="100%">
   </picture>
 </p>
 
